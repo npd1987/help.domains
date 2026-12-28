@@ -94,15 +94,19 @@ const EXTRA = {
 };
 const extra = (k, hide) => EXTRA[k] ? `<div class="extra" data-for="${k}"${hide ? ' hidden' : ''}>${EXTRA[k]}</div>` : '';
 const pick = ([k, t]) => `<label class="pick"><input type="radio" name="problem" value="${k}"${k === 'all' ? ' checked' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg><span>${t}</span></label>`;
-const askRow = btn => `<label class="lab" for="domain">Your domain</label>
+const askRow = (btn, label = 'Your domain') => `<label class="lab" for="domain">${label}</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required>${btn}</div>
 <p class="error" id="domain-error" role="alert" hidden></p>`;
 const noJs = '<noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript>';
 const resultBox = '<div class="result" tabindex="-1" aria-live="polite" hidden></div>';
 
-const mini = ({ problem, svc, ask }) => `<section class="try checkup" data-problem="${problem}"${ask ? ` data-ask="${ask}"` : ''}>
-<h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
-<form novalidate>${EXTRA[problem] ? askRow('') + extra(problem).replace(svc ? `value="${svc}"` : '\0', `value="${svc}" selected`) + BTN : askRow(BTN)}</form>${noJs}${resultBox}</section>`;
+// Pages where people usually look up a domain that isn't theirs.
+const anyDomain = x => ['owner', 'whois'].includes(x.problem) || x.slug === 'domain-expiration-checker';
+// "the check on this page" always links to the check.
+const toCheck = html => html.replace(/([Tt]he check on this page)/g, '<a href="#check">$1</a>');
+const mini = ({ problem, svc, ask, slug }) => `<section class="try checkup" id="check" data-problem="${problem}"${ask ? ` data-ask="${ask}"` : ''}>
+${anyDomain({ problem, slug }) ? '<h2>Look up a domain</h2><p class="intro">Type any domain, yours or someone else’s.</p>' : '<h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>'}
+<form novalidate>${EXTRA[problem] ? askRow('') + extra(problem).replace(svc ? `value="${svc}"` : '\0', `value="${svc}" selected`) + BTN : askRow(BTN, anyDomain({ problem, slug }) ? 'Domain' : undefined)}</form>${noJs}${resultBox}</section>`;
 
 const groups = [...new Set(guides.map(x => x.group))];
 const signs = (list, base) => `<ul class="signs">${list.map(x => `<li><a href="${base}${x.slug}.html">${x.title}</a></li>`).join('')}</ul>`;
@@ -138,9 +142,10 @@ for (const x of guides) {
     ld: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Article', headline: x.title, description: x.desc, dateModified: x.checked, mainEntityOfPage: SITE + path, image: SITE + 'assets/share.png', author: { '@type': 'Organization', name: 'help.domains', url: SITE }, publisher: PUBLISHER },
       { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE], ['Guides', SITE + 'guides/'], [x.title, SITE + path]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] },
-    body: `<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>${x.title}</h1><p class="sub">${x.sub}</p></div></div>
+    body: `<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>${x.title}</h1><p class="sub">${toCheck(x.sub)}</p></div></div>
 <div class="wrap"><article class="prose">${mini(x)}
-${x.body}
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
+${toCheck(x.body)}
 <div class="sources"><p>Last checked ${nice(x.checked)}. Menus change, so if yours looks different, look for the same words nearby.${x.sources.length ? ` Sources: ${x.sources.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ')}.` : ''}</p></div></article>
 <section class="section"><h2>Related guides</h2>${signs(related, '')}</section></div>`
   });

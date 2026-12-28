@@ -7,7 +7,7 @@
 <meta name="description" content="Connect a domain you bought elsewhere to Wix: the A and CNAME records, what to turn off first, and a live check.">
 <link rel="canonical" href="https://help.domains/guides/connect-domain-wix.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="How to connect your domain to Wix | help.domains">
 <meta property="og:description" content="Connect a domain you bought elsewhere to Wix: the A and CNAME records, what to turn off first, and a live check.">
@@ -30,11 +30,12 @@
 </div></header>
 <main id="main">
 <div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>How to connect your domain to Wix</h1><p class="sub">You can point two records at Wix, or hand your DNS over to it. Pointing leaves your email alone.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="connect">
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="connect">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required></div>
 <p class="error" id="domain-error" role="alert" hidden></p><div class="extra" data-for="connect"><div class="field"><label class="lab" for="svc">Connect it to</label><select id="svc" name="svc"><option value="shopify">Shopify</option><option value="wix" selected>Wix</option><option value="squarespace">Squarespace</option><option value="sites">Google Sites</option><option value="google">Google Workspace (Gmail)</option><option value="microsoft">Microsoft 365 (Outlook)</option></select></div></div><button class="btn" type="submit">Check it</button></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <h2>The records for pointing</h2><div class="scroll"><table><tr><th>Type</th><th>Name</th><th>Value</th></tr>
 <tr><td>A</td><td><code>@</code></td><td>The address on your Wix Domains page. It starts with <code>185.230.63</code></td></tr>
 <tr><td>CNAME</td><td><code>www</code></td><td><code>pointing.wixdns.net</code></td></tr></table></div>
@@ -50,8 +51,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>

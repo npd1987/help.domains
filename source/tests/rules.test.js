@@ -235,7 +235,7 @@ test('WHOIS lookup', () => {
 
 test('every check named in an answer is one we can link to', () => {
   const src = ['rules', 'ask'].map(n => require('node:fs').readFileSync(__dirname + '/../../website/assets/' + n + '.js', 'utf8')).join('');
-  const names = [...src.matchAll(/(?:[Pp]ick|try|Open the) “([^”]+)”(?: or “([^”]+)”)?/g)].flatMap(m => [m[1], m[2]].filter(Boolean));
+  const names = [...src.matchAll(/(?:[Pp]ick|try|[Oo]pen(?: the)?) “([^”]+)”(?: or “([^”]+)”)?/g)].flatMap(m => [m[1], m[2]].filter(Boolean));
   assert.ok(names.length > 8); for (const n of names) assert.ok(R.NAMED[n], n);
   assert.deepEqual(R.diagnose(facts(), 'whois', now).answers[0].go, [{ text: 'How to contact the owner', problem: 'owner' }]);
 });

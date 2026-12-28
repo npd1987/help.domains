@@ -7,7 +7,7 @@
 <meta name="description" content="Unlock a domain at Cloudflare Registrar, copy the auth code, and approve the transfer so you don’t wait five days.">
 <link rel="canonical" href="https://help.domains/guides/transfer-domain-from-cloudflare.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="How to transfer a domain away from Cloudflare | help.domains">
 <meta property="og:description" content="Unlock a domain at Cloudflare Registrar, copy the auth code, and approve the transfer so you don’t wait five days.">
@@ -30,14 +30,15 @@
 </div></header>
 <main id="main">
 <div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>How to transfer a domain away from Cloudflare</h1><p class="sub">Unlock the domain, copy the code from the same screen, and give it to your new registrar. Then approve the request in Cloudflare.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="transfer">
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="transfer">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
 <p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <h2>Get the code</h2><ol class="steps"><li>Sign in to the Cloudflare dashboard and open <strong>Manage Domains</strong>.</li><li>Choose <strong>Manage</strong> next to the domain.</li><li>Open <strong>Configuration</strong>, then <strong>Unlock</strong>.</li><li>Choose <strong>Confirm and Unlock</strong>, and copy the code. If you lose it, choose <strong>Regenerate</strong>.</li></ol>
 <h2>Skip the five-day wait</h2><p>After you start the transfer at your new registrar, Cloudflare gets a request. Approve it in the dashboard and the transfer starts right away. If you do nothing, it approves itself on the fifth day.</p>
-<h2>Is your domain really registered there?</h2><p>Many people use Cloudflare for DNS while the domain itself is registered somewhere else. If you don’t see it under Manage Domains, that’s probably you. Run the check on this page and look at who the registrar is.</p>
+<h2>Is your domain really registered there?</h2><p>Many people use Cloudflare for DNS while the domain itself is registered somewhere else. If you don’t see it under Manage Domains, that’s probably you. Run <a href="#check">the check on this page</a> and look at who the registrar is.</p>
 <p>Plan your DNS too. If you’ll stop using Cloudflare, copy your DNS records to the new provider before you change nameservers.</p><h2>If it won’t let you</h2>
 <p>The usual reason is a 60-day lock. Registrars can refuse a transfer during the first 60 days after a domain is registered or moved. Changing the owner’s name, organization or email can start another 60 days. There’s no quick way around it, but you can still point the domain at a different website or email host while you wait.</p><h2>What to do with the code</h2>
 <p>Paste it into the transfer form at your new registrar. Treat it like a password: anyone who has the code, while the domain is unlocked, can try to move it. Before you start, save a copy of your DNS records. <a href="move-domain.html">How to move a domain without breaking your site</a> walks through the whole thing.</p>
@@ -49,8 +50,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>

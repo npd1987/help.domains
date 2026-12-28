@@ -7,7 +7,7 @@
 <meta name="description" content="Move a domain from GoDaddy to another registrar: unlock it, get the authorization (EPP) code, and approve it so it finishes in minutes, not days.">
 <link rel="canonical" href="https://help.domains/guides/transfer-domain-from-godaddy.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="How to transfer a domain away from GoDaddy | help.domains">
 <meta property="og:description" content="Move a domain from GoDaddy to another registrar: unlock it, get the authorization (EPP) code, and approve it so it finishes in minutes, not days.">
@@ -30,17 +30,18 @@
 </div></header>
 <main id="main">
 <div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>How to transfer a domain away from GoDaddy</h1><p class="sub">Get the authorization code from your Domain Portfolio, give it to your new registrar, then approve the move at GoDaddy. It takes 5 to 7 days, or under an hour if you approve it.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="transfer">
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="transfer">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
 <p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <h2>1. Get the authorization code</h2><ol class="steps"><li>Sign in to GoDaddy and open your <strong>Domain Portfolio</strong>.</li><li>Select the domain you want to move.</li><li>Under <strong>Transfer</strong>, choose <strong>Transfer to Another Registrar</strong>.</li><li>Read the checklist, then choose <strong>Continue with transfer</strong>. Domain privacy turns off at this point, so the new registrar can receive your contact details.</li><li>If the domain has Domain Protection, confirm it’s you with the code GoDaddy sends or your authenticator app.</li><li>Choose <strong>Click here to see Authorization Code</strong>, then <strong>Copy to Clipboard</strong>.</li></ol>
 <p>GoDaddy also emails the code to the domain’s registrant address. That can be a different address from the one you sign in with.</p>
 <h2>2. Start the transfer at your new registrar</h2><p>Choose “transfer a domain”, type the name, and paste in the code. For most endings, the price includes one more year. Save a copy of your DNS records first. <a href="move-domain.html">How to move a domain without breaking your site</a> walks through that part.</p>
 <h2>3. Approve it at GoDaddy to skip the wait</h2><ol class="steps"><li>Open the <strong>Transfers</strong> page in GoDaddy.</li><li>Choose <strong>Transfers Out</strong>, then <strong>In Progress</strong>.</li><li>Check the box next to the domain and choose <strong>Approve Transfer</strong>.</li></ol>
 <p>After that, it usually finishes in 15 to 30 minutes. If you do nothing, GoDaddy approves it by itself within seven days.</p>
-<h2>If GoDaddy won’t let you</h2><ul><li><strong>It’s new, or it moved recently.</strong> Registrars can refuse during the first 60 days.</li><li><strong>You changed the owner’s details.</strong> That can start a 60-day lock too, if you agreed to it when you made the change.</li><li><strong>It came in a bundle.</strong> GoDaddy doesn’t let those move for 120 days after they’re registered.</li><li><strong>It has Domain Protection.</strong> Downgrade it to none first.</li><li><strong>It expired.</strong> You can still move it until it goes into redemption.</li></ul>
+<h2>If GoDaddy won’t let you</h2><p>These are the usual reasons:</p><ul><li><strong>A new domain, or one that moved recently.</strong> Registrars can refuse during the first 60 days.</li><li><strong>A change to the owner’s details.</strong> That can start a 60-day lock too, if you agreed to it when you made the change.</li><li><strong>It came in a bundle.</strong> GoDaddy doesn’t let those move for 120 days after they’re registered.</li><li><strong>It has Domain Protection.</strong> Downgrade it to none first.</li><li><strong>It expired.</strong> You can still move it until it goes into redemption.</li></ul>
 <p>Moving a .uk domain? Those don’t use a code. You change the domain’s “IPS tag” to your new registrar’s tag instead.</p>
 <div class="sources"><p>Last checked December 28, 2026. Menus change, so if yours looks different, look for the same words nearby. Sources: <a href="https://www.godaddy.com/help/transfer-my-domain-away-from-godaddy-3560">GoDaddy: transfer a domain away</a>, <a href="https://www.godaddy.com/help/approve-a-transfer-away-from-godaddy-6040">GoDaddy: approve a transfer</a>, <a href="https://www.godaddy.com/help/get-the-auth-code-for-my-domain-1685">GoDaddy: get the auth code for my domain</a>, <a href="https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en">ICANN: transferring your domain name</a>.</p></div></article>
 <section class="section"><h2>Related guides</h2><ul class="signs"><li><a href="transfer-domain-from-namecheap.html">How to transfer a domain away from Namecheap</a></li><li><a href="transfer-domain-from-squarespace.html">How to transfer a domain away from Squarespace</a></li><li><a href="transfer-domain-from-cloudflare.html">How to transfer a domain away from Cloudflare</a></li><li><a href="move-domain.html">How to move a domain without breaking your site or email</a></li></ul></section></div>
@@ -50,8 +51,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>

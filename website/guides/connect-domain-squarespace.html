@@ -7,7 +7,7 @@
 <meta name="description" content="All the DNS records Squarespace needs for a domain bought somewhere else, with a live check of what you have now.">
 <link rel="canonical" href="https://help.domains/guides/connect-domain-squarespace.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="How to connect your domain to Squarespace | help.domains">
 <meta property="og:description" content="All the DNS records Squarespace needs for a domain bought somewhere else, with a live check of what you have now.">
@@ -30,18 +30,19 @@
 </div></header>
 <main id="main">
 <div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>How to connect your domain to Squarespace</h1><p class="sub">You need four A records and two CNAME records. One of them is a private code only Squarespace can give you.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="connect">
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="connect">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required></div>
 <p class="error" id="domain-error" role="alert" hidden></p><div class="extra" data-for="connect"><div class="field"><label class="lab" for="svc">Connect it to</label><select id="svc" name="svc"><option value="shopify">Shopify</option><option value="wix">Wix</option><option value="squarespace" selected>Squarespace</option><option value="sites">Google Sites</option><option value="google">Google Workspace (Gmail)</option><option value="microsoft">Microsoft 365 (Outlook)</option></select></div></div><button class="btn" type="submit">Check it</button></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <div class="scroll"><table><tr><th>Type</th><th>Name</th><th>Value</th></tr>
 <tr><td>A</td><td><code>@</code></td><td><code>198.185.159.144</code></td></tr><tr><td>A</td><td><code>@</code></td><td><code>198.185.159.145</code></td></tr>
 <tr><td>A</td><td><code>@</code></td><td><code>198.49.23.144</code></td></tr><tr><td>A</td><td><code>@</code></td><td><code>198.49.23.145</code></td></tr>
 <tr><td>CNAME</td><td><code>www</code></td><td><code>ext-cust.squarespace.com</code></td></tr>
 <tr><td>CNAME</td><td>Your own code</td><td><code>verify.squarespace.com</code></td></tr></table></div>
 <p>Can your DNS provider only hold one A record? Use <code>198.185.159.144</code>.</p>
-<h2>Set it up</h2><ol class="steps"><li>In Squarespace, start connecting a domain you own, and open its DNS settings. Copy the private code.</li><li>Sign in where your DNS is managed. The check on this page tells you where.</li><li>Delete old A and AAAA records for <code>@</code>, and any old <code>www</code> record.</li><li>Add the records above. Copy the code instead of typing it.</li><li>Leave MX and TXT records alone. Those run your email.</li><li>Allow up to 48 hours, then look at the record checker in Squarespace.</li></ol>
+<h2>Set it up</h2><ol class="steps"><li>In Squarespace, start connecting a domain you own, and open its DNS settings. Copy the private code.</li><li>Sign in where your DNS is managed. <a href="#check">The check on this page</a> tells you where.</li><li>Delete old A and AAAA records for <code>@</code>, and any old <code>www</code> record.</li><li>Add the records above. Copy the code instead of typing it.</li><li>Leave MX and TXT records alone. Those run your email.</li><li>Allow up to 48 hours, then look at the record checker in Squarespace.</li></ol>
 <div class="sources"><p>Last checked December 28, 2026. Menus change, so if yours looks different, look for the same words nearby. Sources: <a href="https://support.squarespace.com/hc/en-us/articles/360035485391-DNS-Records-for-connecting-third-party-domains">Squarespace: DNS records for third-party domains</a>.</p></div></article>
 <section class="section"><h2>Related guides</h2><ul class="signs"><li><a href="did-my-dns-change-work.html">DNS change checker: did my change work yet?</a></li><li><a href="connect-domain-shopify.html">How to connect your domain to Shopify</a></li><li><a href="connect-domain-wix.html">How to connect your domain to Wix</a></li><li><a href="google-sites-custom-domain.html">How to connect your own domain to Google Sites</a></li></ul></section></div>
 </main>
@@ -50,8 +51,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>

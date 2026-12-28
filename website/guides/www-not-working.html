@@ -7,7 +7,7 @@
 <meta name="description" content="www.example.com and example.com are two separate names. How to get both working and send one to the other.">
 <link rel="canonical" href="https://help.domains/guides/www-not-working.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="My site works with www but not without it (or the other way around) | help.domains">
 <meta property="og:description" content="www.example.com and example.com are two separate names. How to get both working and send one to the other.">
@@ -30,11 +30,12 @@
 </div></header>
 <main id="main">
 <div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>My site works with www but not without it (or the other way around)</h1><p class="sub">They look like the same address, but each one needs its own DNS record and has to be covered by your certificate.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="www">
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="www">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
 <p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <h2>If www doesn’t work</h2><ol class="steps"><li>Where your DNS is managed, add a <strong>CNAME</strong> record. The name is <code>www</code>, and the value is your domain, or whatever your site builder tells you to use.</li><li>At your web host, make sure www is added to the site. It may be called an alias.</li><li>Reissue your free SSL certificate so it covers www.</li></ol>
 <h2>If the version without www doesn’t work</h2><ol class="steps"><li>Get the <strong>A record</strong> (an IP address) from your web host.</li><li>Add it with the name <code>@</code>, which means your bare domain.</li><li>Reissue the certificate if you see a security warning.</li></ol>
 <p>You normally can’t use a CNAME on the bare domain. Some DNS providers offer a stand-in called ALIAS, ANAME or “CNAME flattening”.</p>
@@ -47,8 +48,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>

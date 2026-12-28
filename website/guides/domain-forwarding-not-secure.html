@@ -7,7 +7,7 @@
 <meta name="description" content="Why a forwarded domain shows “Not secure” when the destination has SSL, and how to redirect a domain with https using Cloudflare.">
 <link rel="canonical" href="https://help.domains/guides/domain-forwarding-not-secure.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="Domain forwarding says “Not secure”: how to redirect with HTTPS | help.domains">
 <meta property="og:description" content="Why a forwarded domain shows “Not secure” when the destination has SSL, and how to redirect a domain with https using Cloudflare.">
@@ -29,12 +29,13 @@
 <span class="by">Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a></span>
 </div></header>
 <main id="main">
-<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>Domain forwarding says “Not secure”: how to redirect with HTTPS</h1><p class="sub">The site you forward to has a certificate, but the domain doing the forwarding doesn’t. You need forwarding that includes https, and you can set it up free with Cloudflare.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="secure">
+<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>Domain forwarding says “Not secure”: how to redirect with HTTPS</h1><p class="sub">This happens when the site you forward to has a certificate, but the domain doing the forwarding doesn’t. You need forwarding that includes https, and you can set it up free with Cloudflare.</p></div></div>
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="secure">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
 <p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <h2>Why it happens</h2><p>Say old-name.com forwards to https://new-name.com. A browser connects to old-name.com first, and only then gets sent on. If old-name.com has no certificate, the browser shows “Not secure” or an error before the forwarding even starts. A certificate on new-name.com can’t help with that.</p>
 <p>Many registrars’ free forwarding has this limit. eNom says it doesn’t support SSL for forwarded domains, and forwarding from OpenSRS, part of Tucows, only works over http. Many smaller companies sell through those two.</p>
 <h2>Check your registrar first</h2><p>Look at the forwarding settings for an “SSL”, “HTTPS” or “secure” option. If there is one, turn it on, and wait an hour.</p>
@@ -50,8 +51,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>

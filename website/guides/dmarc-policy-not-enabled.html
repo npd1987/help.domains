@@ -7,7 +7,7 @@
 <meta name="description" content="What “DMARC policy not enabled” and “no DMARC record found” mean, with a live check and the exact record to add.">
 <link rel="canonical" href="https://help.domains/guides/dmarc-policy-not-enabled.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=dc313fae">
+<link rel="stylesheet" href="../assets/style.css?v=eb2fa67c">
 <meta name="theme-color" content="#ffc915">
 <meta property="og:title" content="DMARC policy not enabled: what it means and how to fix it | help.domains">
 <meta property="og:description" content="What “DMARC policy not enabled” and “no DMARC record found” mean, with a live check and the exact record to add.">
@@ -29,12 +29,13 @@
 <span class="by">Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a></span>
 </div></header>
 <main id="main">
-<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>DMARC policy not enabled: what it means and how to fix it</h1><p class="sub">It means your DMARC record is set to p=none, which only watches. To turn it on, change none to quarantine or reject, once you know your real email passes.</p></div></div>
-<div class="wrap"><article class="prose"><section class="try checkup" data-problem="spam" data-ask="do I have DMARC">
+<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>DMARC policy not enabled: what it means and how to fix it</h1><p class="sub">This message means the DMARC record is set to p=none, which only watches. To turn it on, change none to quarantine or reject, once you know your real email passes.</p></div></div>
+<div class="wrap"><article class="prose"><section class="try checkup" id="check" data-problem="spam" data-ask="do I have DMARC">
 <h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
 <form novalidate><label class="lab" for="domain">Your domain</label>
 <div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
 <p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p class="guide-mark"><strong>Guide</strong> General help for any domain. After you use the check above, its results show up there.</p>
 <h2>Which message do you have?</h2><div class="scroll"><table><tr><th>Message</th><th>What it means</th></tr>
 <tr><td>DMARC policy not enabled, or DMARC quarantine/reject policy not enabled</td><td>You have a record, but it says <code>p=none</code>. Fakes still get through</td></tr>
 <tr><td>No DMARC record found</td><td>There’s nothing at <code>_dmarc.yourdomain.com</code></td></tr>
@@ -52,8 +53,8 @@
 <nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-<script src="../assets/rules.js?v=d0dcf9c1"></script>
-<script src="../assets/ask.js?v=c5133b0b"></script>
+<script src="../assets/rules.js?v=12f6862b"></script>
+<script src="../assets/ask.js?v=fa7d8e81"></script>
 <script src="../assets/app.js?v=301641d8"></script>
 </body>
 </html>
