@@ -423,7 +423,7 @@
     var e = expiry(f, now), d = f.domain;
     if (e.state === 'ok') return [{ id: 'not-expired', level: 'good', title: d + ' hasn’t expired. It runs until ' + fmt(e.date) + '.',
       body: ['That’s ' + plural(e.left, 'day') + ' away. If your site or email is down, something else is the cause.', 'Got a letter or email saying it’s expired? It may be a scam. Only trust the date shown in your account' + at(f) + '.'],
-      steps: clean(['Turn on auto-renew' + at(f) + '.', resellerNote(f), 'If something isn’t working, run the check again and pick “My website isn’t working” or “I’m not receiving email”.']), guide: 'expired-domain' }];
+      steps: clean(['Turn on auto-renew' + at(f) + '.', resellerNote(f), 'If something isn’t working, try “My website isn’t working” or “I’m not receiving email”.']), guide: 'expired-domain' }];
     if (e.state === 'unknown') return [{ id: 'expiry-unknown', level: 'info', title: 'We can’t see the expiry date for ' + d + '.',
       body: [f.reg.state === 'ok' ? 'The .' + f.tld + ' registry doesn’t publish expiry dates.' : 'We couldn’t read its registration record.'].concat(f.dns.state === 'ok' ? ['Its DNS is still answering, which is a good sign, but it doesn’t prove the renewal is paid.'] : []),
       steps: ['Log in' + at(f) + ' and look at the expiry date there.', 'Not sure where it’s registered? Search your email for the domain name plus “renewal” or “receipt”.'], guide: 'expired-domain' }];
@@ -660,14 +660,15 @@
     if (r.changed) row('Last changed', fmt(r.changed));
     row('Owner', [o.name, r.org].filter(function (x, i, l) { return x && l.indexOf(x) === i; }).join(', ') || 'Private, or not published');
     row('Owner’s location', o.place);
-    row('Contact the owner', c.url ? 'Through a contact form, linked below' : c.email);
+    row('Contact the owner', c.url ? 'Through a contact form' : c.email);
     row('Nameservers', (r.ns && r.ns.length ? r.ns : f.dns.ns || []).join(', ') || 'None');
     if (r.dnssec !== undefined) row('DNSSEC', r.dnssec ? 'On' : 'Off (fine for most sites)');
     (r.status || []).forEach(function (s) { row('Status', (STATUS[normStatus([s])[0]] || 'No plain-English meaning on file') + ' (' + s + ')'); });
     row('Report abuse to', [r.abuseEmail, r.abusePhone].filter(Boolean).join(', '));
     return [{ id: 'whois', level: 'info', title: 'Here’s the public record for ' + d + '.', body: [], seen: S, raw: [r.raw, r.rawRegistrar].filter(Boolean),
-      steps: clean(['Want to reach the owner? Pick “Reach a domain’s owner” for the best way in.', 'Is this your domain, and you see your own name or address? Turn on privacy' + at(f) + '. It’s usually free.', resellerNote(f)]),
-      links: [look].concat(c.url ? [{ text: 'Contact the owner', href: c.url }] : []), guide: 'whois-lookup' }];
+      go: [{ text: 'How to contact the owner', problem: 'owner' }],
+      steps: clean(['Is this your domain, and you see your own name or address? Turn on privacy' + at(f) + '. It’s usually free.', resellerNote(f)]),
+      links: [look], guide: 'whois-lookup' }];
   }
 
   /* ---------- where do I log in? ---------- */
@@ -937,6 +938,10 @@
     return { answers: answers, checks: checks(f, now) };
   }
 
+  // Checks an answer can send people to, by the name used in the text.
+  var NAMED = { 'Reach a domain’s owner': 'owner' };
+  Object.keys(PROBLEMS).forEach(function (k) { NAMED[PROBLEMS[k]] = k; });
+
   function aiText(f, problem, question, res, o) {
     var L = ['I need help with my domain, ' + f.domain + '.', 'Problem: ' + PROBLEMS[problem || 'all'] + '.'];
     if (question) L.push('In my words: ' + question);
@@ -955,6 +960,6 @@
     return L.join('\n');
   }
 
-  return { PROBLEMS: PROBLEMS, SERVICES: SERVICES, guessService: guessService, fixSpf: fixSpf, fixDmarc: fixDmarc, reach: reach, parseDomain: parseDomain, diagnose: diagnose, aiText: aiText, dnsHost: dnsHost, mailHost: mailHost, parseSpf: parseSpf, expiry: expiry, emailCheck: spam, site: site, mail: mail, logins: logins, netOf: netOf,
+  return { PROBLEMS: PROBLEMS, NAMED: NAMED, SERVICES: SERVICES, guessService: guessService, fixSpf: fixSpf, fixDmarc: fixDmarc, reach: reach, parseDomain: parseDomain, diagnose: diagnose, aiText: aiText, dnsHost: dnsHost, mailHost: mailHost, parseSpf: parseSpf, expiry: expiry, emailCheck: spam, site: site, mail: mail, logins: logins, netOf: netOf,
     helpers: { clean: clean, has: has, days: days, plural: plural, fmt: fmt, shortName: shortName, at: at, dnsWho: dnsWho, resellerNote: resellerNote, registrarGuide: registrarGuide } };
 });

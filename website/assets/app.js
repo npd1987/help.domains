@@ -286,6 +286,23 @@
     });
     return w;
   }
+  // A link that opens another check with this domain already filled in.
+  var PAGES = { owner: 'contact-domain-owner', whois: 'whois-lookup', where: 'who-hosts-my-domain', change: 'did-my-dns-change-work', www: 'www-not-working' };
+  function checkLink(text, problem, d, cls) {
+    var n = el('a', cls, text);
+    // "Did my change work?" needs to know what changed first, so it fills in the domain and waits.
+    n.href = (PAGES[problem] ? BASE + 'guides/' + PAGES[problem] + '.html' : ONLINE ? BASE || './' : BASE + 'index.html') + '#check=' + encodeURIComponent(d) + '&for=' + problem + (problem === 'change' ? '&wait=1' : '');
+    return n;
+  }
+  // Turns the name of a check, such as “WHOIS lookup”, into a link to it.
+  function withLinks(tag, text, d) {
+    var n = el(tag);
+    text.split(/(“[^”]+”)/).forEach(function (t) {
+      var name = t.slice(1, -1), k = t.charAt(0) === '“' && Object.prototype.hasOwnProperty.call(R.NAMED, name) ? R.NAMED[name] : null;
+      n.appendChild(k ? checkLink(name, k, d) : document.createTextNode(t));
+    });
+    return n;
+  }
   var ids = 0;
   function answer(a, lead, d) {
     var s = el('section', 'answer ' + a.level + (lead ? ' lead' : '')), h = el('div', 'answer-head');
@@ -303,10 +320,11 @@
     if (a.seen) {
       var dl = el('dl', 'seen'); a.seen.forEach(function (x) { var row = el('div'), dt = el('dt'); if (x.state !== undefined) dt.appendChild(icon(x.state === true ? 'good' : x.state === false ? 'warn' : 'info')); dt.appendChild(el('span', null, x.name)); row.appendChild(dt); row.appendChild(el('dd', null, x.value)); dl.appendChild(row); }); b.appendChild(dl);
     }
+    if (a.go) { var gp = el('p', 'links'); a.go.forEach(function (x) { gp.appendChild(checkLink(x.text, x.problem, d, 'btn')); }); b.appendChild(gp); }
     if (a.raw && a.raw.length) b.appendChild(rawRecord(a.raw));
     if (a.steps.length) {
       b.appendChild(el('h4', null, /^(ask-|whois$)/.test(a.id) ? 'Good to know' : a.level === 'good' && !/^(transfer|connect)-/.test(a.id) ? 'If something still seems wrong' : 'What to do'));
-      var ol = el('ol', 'steps'); a.steps.forEach(function (t) { ol.appendChild(el('li', null, t)); }); b.appendChild(ol);
+      var ol = el('ol', 'steps'); a.steps.forEach(function (t) { ol.appendChild(withLinks('li', t, d)); }); b.appendChild(ol);
     }
     if (a.selector) b.appendChild(selectorForm(d));
     if (a.links) { var lk = el('p', 'links'); a.links.forEach(function (x) { if (!/^(https:\/\/|mailto:)/i.test(x.href)) return; var n = el('a', x.main ? 'btn small' : null, x.text); n.href = x.href; if (!/^mailto/i.test(x.href)) { n.target = '_blank'; n.rel = 'noopener noreferrer'; } lk.appendChild(n); }); b.appendChild(lk); }
@@ -435,11 +453,18 @@
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); go(); });
     box.addEventListener('again', go);
-    var h = /^#check=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
-    if (h) {
+    function fromHash() {
+      var h = /^#check=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+      if (!h) return;
       input.value = h.get('check') || ''; if (R.PROBLEMS[h.get('for')]) { touched = true; setProblem(h.get('for')); }
-      put('svc', h.get('to')); put('type', h.get('type')); put('want', h.get('new')); if (q && h.get('ask')) { q.value = h.get('ask').slice(0, 500); touched = h.get('for') !== (Q.read(q.value).problem || 'all'); } go();
+      put('svc', h.get('to')); put('type', h.get('type')); put('want', h.get('new'));
+      if (q) q.value = (h.get('ask') || '').slice(0, 500);
+      if (q && q.value) touched = h.get('for') !== (Q.read(q.value).problem || 'all');
+      if (!h.get('wait')) go(); else input.scrollIntoView({ block: 'center' });
     }
+    // Links in an answer can point at this same page, so listen for that too.
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
   document.querySelectorAll('.checkup').forEach(mount);
 })();
