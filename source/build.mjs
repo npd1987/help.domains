@@ -7,8 +7,13 @@ import { guides } from './content/guides.mjs';
 const OUT = fileURLToPath(new URL('../website/', import.meta.url));
 const SITE = 'https://help.domains/';
 const OWNER = 'https://superherodomains.com/';
+// What the search on the guides page looks through: title, intro, headings and the full text.
+const plain = h => h.replace(/<\/(p|li|td|th|tr|h\d|div)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+writeFileSync(OUT + 'assets/guide-text.js', 'window.GUIDES=' + JSON.stringify(guides.map(x => ({
+  u: x.slug, t: plain(x.title), s: plain(x.sub), h: [...x.body.matchAll(/<h[23]>(.*?)<\/h[23]>/g)].map(m => plain(m[1])).join(' · '), b: plain(x.body.replace(/<h[23]>.*?<\/h[23]>/g, ' ').replace(/<\/t[dh]>(?=<t[dh]>)/g, ' · '))
+}))).replace(/</g, '\\u003c') + ';\n');
 const v = f => createHash('sha256').update(readFileSync(OUT + f)).digest('hex').slice(0, 8);
-const ver = Object.fromEntries(['assets/style.css', 'assets/rules.js', 'assets/ask.js', 'assets/app.js'].map(f => [f, v(f)]));
+const ver = Object.fromEntries(['assets/style.css', 'assets/rules.js', 'assets/ask.js', 'assets/app.js', 'assets/search.js', 'assets/guide-text.js'].map(f => [f, v(f)]));
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const nice = d => new Date(d + 'T00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
@@ -39,7 +44,7 @@ const LOCAL = `<script>if(location.protocol==='file:')addEventListener('DOMConte
 const PUBLISHER = { '@type': 'Organization', name: 'Superhero Domains', url: OWNER };
 const clean = path => path.replace(/index\.html$/, '');
 
-function page({ path, title, desc, body, base = '', script = false, ld, index = true }) {
+function page({ path, title, desc, body, base = '', script = false, search = false, ld, index = true }) {
   const url = SITE + clean(path), home = base || './';
   const html = `<!doctype html>
 <html lang="en" data-base="${base}">
@@ -78,7 +83,7 @@ ${body}
 <nav aria-label="Footer"><a href="${home}">Check a domain</a><a href="${base}guides/">Guides</a><a href="${base}about.html">About and privacy</a></nav>
 <p>Made and sponsored by <a href="${OWNER}" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
 </div></footer>
-${script ? `<script src="${base}assets/rules.js?v=${ver['assets/rules.js']}"></script>\n<script src="${base}assets/ask.js?v=${ver['assets/ask.js']}"></script>\n<script src="${base}assets/app.js?v=${ver['assets/app.js']}"></script>\n` : ''}</body>
+${script ? `<script src="${base}assets/rules.js?v=${ver['assets/rules.js']}"></script>\n<script src="${base}assets/ask.js?v=${ver['assets/ask.js']}"></script>\n<script src="${base}assets/app.js?v=${ver['assets/app.js']}"></script>\n` : ''}${search ? `<script src="${base}assets/guide-text.js?v=${ver['assets/guide-text.js']}"></script>\n<script src="${base}assets/search.js?v=${ver['assets/search.js']}"></script>\n` : ''}</body>
 </html>
 `;
   writeFileSync(OUT + path, html);
@@ -152,10 +157,12 @@ ${toCheck(x.body)}
 }
 
 page({
-  path: 'guides/index.html', base: '../', title: 'Domain guides: transfers, email, expiry and errors | help.domains',
+  path: 'guides/index.html', base: '../', search: true, title: 'Domain guides: transfers, email, expiry and errors | help.domains',
   desc: 'Short, plain-English guides to moving a domain, fixing email, getting back an expired domain and sorting out website errors.',
-  body: `<div class="guide-head"><div class="wrap"><h1>Guides</h1><p class="sub">Short answers to common domain problems. Each page has the check built in.</p></div></div>
-<div class="wrap">${groups.map(n => `<section class="section"><h2>${n}</h2>${signs(guides.filter(x => x.group === n), '')}</section>`).join('')}</div>`
+  body: `<div class="guide-head"><div class="wrap"><h1>Guides</h1><p class="sub">Short answers to common domain problems. Each page has the check built in.</p>
+<form id="guide-search" class="find" role="search" hidden><label class="lab" for="q">Search the guides</label><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" enterkeyhint="search" placeholder="Try “spam” or “GoDaddy”"></form></div></div>
+<div class="wrap"><section class="section" id="found" hidden><h2 id="found-count" role="status"></h2><ul class="signs found" id="found-list"></ul><p id="found-none" hidden>Try fewer or different words. Or <a href="../">type your domain on the home page</a> and ask in your own words.</p></section>
+<div id="all-guides">${groups.map(n => `<section class="section"><h2>${n}</h2>${signs(guides.filter(x => x.group === n), '')}</section>`).join('')}</div></div>`
 });
 
 page({
