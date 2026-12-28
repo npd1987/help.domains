@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMARC policy not enabled: what it means and how to fix it | help.domains</title>
+<meta name="description" content="What “DMARC policy not enabled” and “no DMARC record found” mean, with a live check and the exact record to add.">
+<link rel="canonical" href="https://help.domains/guides/dmarc-policy-not-enabled.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=9ba175d6">
+<meta name="theme-color" content="#ffc915">
+<meta property="og:title" content="DMARC policy not enabled: what it means and how to fix it | help.domains">
+<meta property="og:description" content="What “DMARC policy not enabled” and “no DMARC record found” mean, with a live check and the exact record to add.">
+<meta property="og:url" content="https://help.domains/guides/dmarc-policy-not-enabled.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="help.domains">
+<meta property="og:image" content="https://help.domains/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"DMARC policy not enabled: what it means and how to fix it","description":"What “DMARC policy not enabled” and “no DMARC record found” mean, with a live check and the exact record to add.","dateModified":"2026-12-28","mainEntityOfPage":"https://help.domains/guides/dmarc-policy-not-enabled.html","image":"https://help.domains/assets/share.png","author":{"@type":"Organization","name":"help.domains","url":"https://help.domains/"},"publisher":{"@type":"Organization","name":"Superhero Domains","url":"https://superherodomains.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://help.domains/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://help.domains/guides/"},{"@type":"ListItem","position":3,"name":"DMARC policy not enabled: what it means and how to fix it","item":"https://help.domains/guides/dmarc-policy-not-enabled.html"}]}]}</script>
+<script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href$="/"]').forEach(function(a){if(a.protocol==='file:')a.href+='index.html'})})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc915"/><path d="M10.5 12.2a5.6 5.6 0 1 1 8.3 4.9c-1.9 1.1-2.8 2-2.8 4" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="26.2" r="2.5" fill="#16181d"/></svg>help.domains</a>
+<a href="../guides/">Guides</a>
+<a href="../about.html">About</a>
+<span class="by">Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a></span>
+</div></header>
+<main id="main">
+<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>DMARC policy not enabled: what it means and how to fix it</h1><p class="sub">It means your DMARC record is set to p=none, which only watches. To turn it on, change none to quarantine or reject, once you know your real email passes.</p></div></div>
+<div class="wrap"><article class="prose"><section class="try checkup" data-problem="spam" data-ask="do I have DMARC">
+<h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
+<form novalidate><label class="lab" for="domain">Your domain</label>
+<div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
+<p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<h2>Which message do you have?</h2><div class="scroll"><table><tr><th>Message</th><th>What it means</th></tr>
+<tr><td>DMARC policy not enabled, or DMARC quarantine/reject policy not enabled</td><td>You have a record, but it says <code>p=none</code>. Fakes still get through</td></tr>
+<tr><td>No DMARC record found</td><td>There’s nothing at <code>_dmarc.yourdomain.com</code></td></tr>
+<tr><td>Multiple DMARC records</td><td>There’s more than one, so they’re all ignored. Keep one</td></tr></table></div>
+<h2>No DMARC record? Start here</h2><p>Set up SPF and DKIM first, and wait 48 hours. Then add a TXT record named <code>_dmarc</code>:</p><div class="record"><code>v=DMARC1; p=none; rua=mailto:you@example.com</code></div><p>Use your own address. It will get reports that show who sends email as your domain.</p>
+<h2>Turn the policy on</h2><ol class="steps"><li>Leave it on <code>p=none</code> for a few weeks, and read the reports. If they’re hard to read, send a test from every service you use: your mailbox, newsletter, store and invoices.</li><li>Fix anything of yours that fails. It usually needs its own DKIM key, or a place in your SPF record.</li><li>Change <code>none</code> to <code>quarantine</code>. Email that fails now goes to spam.</li><li>After a few more weeks without trouble, change it to <code>reject</code>. Email that fails is now blocked.</li></ol>
+<div class="record"><code>v=DMARC1; p=quarantine; rua=mailto:you@example.com</code></div>
+<h2>Is p=none a problem?</h2><p>Not for delivery. Gmail asks people who send 5,000 or more messages a day to have DMARC, and <code>p=none</code> is enough for that. It just doesn’t stop anyone from faking your address.</p>
+<h2>Don’t rush it</h2><p>If you jump straight to <code>reject</code>, your own invoices or newsletters can vanish without a warning. That’s the most common DMARC mistake.</p>
+<div class="sources"><p>Last checked December 28, 2026. Menus change, so if yours looks different, look for the same words nearby. Sources: <a href="https://mxtoolbox.com/problem/dmarc/dmarc-policy-not-enabled">MXToolbox: DMARC policy not enabled</a>, <a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc">Google Workspace: set up DMARC</a>, <a href="https://support.google.com/mail/answer/81126">Google: email sender guidelines</a>.</p></div></article>
+<section class="section"><h2>Related guides</h2><ul class="signs"><li><a href="emails-going-to-spam.html">Why are my emails going to spam?</a></li><li><a href="google-workspace-dns.html">Google Workspace DNS records: MX, SPF, DKIM and DMARC</a></li><li><a href="microsoft-365-dns.html">Microsoft 365 DNS records: MX, SPF, DKIM and DMARC</a></li><li><a href="fix-spf-record.html">SPF record checker and fixer</a></li></ul></section></div>
+</main>
+<footer class="foot"><div class="wrap">
+<p><strong>help.domains</strong><br>Free help with domain names. No sign-up.</p>
+<nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
+<p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
+</div></footer>
+<script src="../assets/rules.js?v=bb69b803"></script>
+<script src="../assets/ask.js?v=e8914cb9"></script>
+<script src="../assets/app.js?v=109d13fb"></script>
+</body>
+</html>

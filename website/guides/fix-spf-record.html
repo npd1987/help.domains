@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPF record checker and fixer | help.domains</title>
+<meta name="description" content="Check your SPF record, combine multiple SPF records into one, and fix permerror, softfail and too many DNS lookups.">
+<link rel="canonical" href="https://help.domains/guides/fix-spf-record.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=9ba175d6">
+<meta name="theme-color" content="#ffc915">
+<meta property="og:title" content="SPF record checker and fixer | help.domains">
+<meta property="og:description" content="Check your SPF record, combine multiple SPF records into one, and fix permerror, softfail and too many DNS lookups.">
+<meta property="og:url" content="https://help.domains/guides/fix-spf-record.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="help.domains">
+<meta property="og:image" content="https://help.domains/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"SPF record checker and fixer","description":"Check your SPF record, combine multiple SPF records into one, and fix permerror, softfail and too many DNS lookups.","dateModified":"2026-12-28","mainEntityOfPage":"https://help.domains/guides/fix-spf-record.html","image":"https://help.domains/assets/share.png","author":{"@type":"Organization","name":"help.domains","url":"https://help.domains/"},"publisher":{"@type":"Organization","name":"Superhero Domains","url":"https://superherodomains.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://help.domains/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://help.domains/guides/"},{"@type":"ListItem","position":3,"name":"SPF record checker and fixer","item":"https://help.domains/guides/fix-spf-record.html"}]}]}</script>
+<script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href$="/"]').forEach(function(a){if(a.protocol==='file:')a.href+='index.html'})})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc915"/><path d="M10.5 12.2a5.6 5.6 0 1 1 8.3 4.9c-1.9 1.1-2.8 2-2.8 4" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="26.2" r="2.5" fill="#16181d"/></svg>help.domains</a>
+<a href="../guides/">Guides</a>
+<a href="../about.html">About</a>
+<span class="by">Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a></span>
+</div></header>
+<main id="main">
+<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>SPF record checker and fixer</h1><p class="sub">A domain can have only one SPF record, with no more than 10 lookups. Type yours, and we’ll check it. If you have two, we’ll write the combined one for you.</p></div></div>
+<div class="wrap"><article class="prose"><section class="try checkup" data-problem="spam" data-ask="do I have an SPF record">
+<h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
+<form novalidate><label class="lab" for="domain">Your domain</label>
+<div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
+<p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<h2>You have multiple SPF records</h2><p>Two records don’t add up. Mail servers treat them as an error, so neither one works. Put everything into one line:</p>
+<div class="record"><code>v=spf1 include:_spf.google.com ~all</code></div><div class="record"><code>v=spf1 include:sendgrid.net ~all</code></div><p>These two become:</p><div class="record"><code>v=spf1 include:_spf.google.com include:sendgrid.net ~all</code></div>
+<ol class="steps"><li>Start with <code>v=spf1</code>, once.</li><li>Copy every <code>include:</code>, <code>ip4:</code>, <code>a</code> and <code>mx</code> from both records.</li><li>End with a single <code>~all</code>.</li><li>Delete both old records, then add the new one as a TXT record named <code>@</code>.</li></ol>
+<h2>What the results mean</h2><div class="scroll"><table><tr><th>Result</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>pass</td><td>The server that sent it is on your list</td><td>Nothing</td></tr>
+<tr><td>softfail</td><td>It isn’t on your list, and your record ends in <code>~all</code></td><td>If the email was really yours, add the service that sent it</td></tr>
+<tr><td>fail</td><td>It isn’t on your list, and your record ends in <code>-all</code></td><td>The same. This one is more likely to be blocked</td></tr>
+<tr><td>permerror</td><td>The record is broken: two records, a typo, or more than 10 lookups</td><td>Fix the record</td></tr>
+<tr><td>none</td><td>There’s no SPF record</td><td>Add one</td></tr></table></div>
+<h2>Too many DNS lookups</h2><p>Every <code>include</code>, <code>a</code>, <code>mx</code>, <code>exists</code> and <code>redirect</code> counts as a lookup, and so do the ones inside each include. The limit is 10. <code>ip4</code> and <code>ip6</code> don’t count.</p><ul><li>Remove services you’ve stopped using.</li><li>Remove duplicates.</li><li>Send newsletters from a subdomain, such as news.example.com, with its own SPF record.</li></ul>
+<h2>~all or -all?</h2><p>Google recommends <code>~all</code>, because <code>-all</code> can block real email. Microsoft’s instructions use <code>-all</code>. Both work. Never use <code>+all</code>, which lets anyone send as you.</p>
+<h2>SPF isn’t enough by itself</h2><p>You also need DKIM and DMARC. <a href="emails-going-to-spam.html">Why your emails go to spam</a> covers all three.</p>
+<div class="sources"><p>Last checked December 28, 2026. Menus change, so if yours looks different, look for the same words nearby. Sources: <a href="https://knowledge.workspace.google.com/admin/security/troubleshoot-spf-issues">Google: troubleshoot SPF</a>, <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure">Microsoft: set up SPF</a>, <a href="https://www.rfc-editor.org/rfc/rfc7208">The SPF standard (RFC 7208)</a>.</p></div></article>
+<section class="section"><h2>Related guides</h2><ul class="signs"><li><a href="emails-going-to-spam.html">Why are my emails going to spam?</a></li><li><a href="google-workspace-dns.html">Google Workspace DNS records: MX, SPF, DKIM and DMARC</a></li><li><a href="microsoft-365-dns.html">Microsoft 365 DNS records: MX, SPF, DKIM and DMARC</a></li><li><a href="dmarc-policy-not-enabled.html">DMARC policy not enabled: what it means and how to fix it</a></li></ul></section></div>
+</main>
+<footer class="foot"><div class="wrap">
+<p><strong>help.domains</strong><br>Free help with domain names. No sign-up.</p>
+<nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
+<p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
+</div></footer>
+<script src="../assets/rules.js?v=bb69b803"></script>
+<script src="../assets/ask.js?v=e8914cb9"></script>
+<script src="../assets/app.js?v=109d13fb"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS_PROBE_FINISHED_NXDOMAIN on your own site | help.domains</title>
+<meta name="description" content="Your browser can’t find an address for the domain. How to tell if it’s your domain, its DNS, or only your device.">
+<link rel="canonical" href="https://help.domains/guides/dns-probe-finished-nxdomain.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=9ba175d6">
+<meta name="theme-color" content="#ffc915">
+<meta property="og:title" content="DNS_PROBE_FINISHED_NXDOMAIN on your own site | help.domains">
+<meta property="og:description" content="Your browser can’t find an address for the domain. How to tell if it’s your domain, its DNS, or only your device.">
+<meta property="og:url" content="https://help.domains/guides/dns-probe-finished-nxdomain.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="help.domains">
+<meta property="og:image" content="https://help.domains/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"DNS_PROBE_FINISHED_NXDOMAIN on your own site","description":"Your browser can’t find an address for the domain. How to tell if it’s your domain, its DNS, or only your device.","dateModified":"2026-12-28","mainEntityOfPage":"https://help.domains/guides/dns-probe-finished-nxdomain.html","image":"https://help.domains/assets/share.png","author":{"@type":"Organization","name":"help.domains","url":"https://help.domains/"},"publisher":{"@type":"Organization","name":"Superhero Domains","url":"https://superherodomains.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://help.domains/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://help.domains/guides/"},{"@type":"ListItem","position":3,"name":"DNS_PROBE_FINISHED_NXDOMAIN on your own site","item":"https://help.domains/guides/dns-probe-finished-nxdomain.html"}]}]}</script>
+<script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href$="/"]').forEach(function(a){if(a.protocol==='file:')a.href+='index.html'})})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc915"/><path d="M10.5 12.2a5.6 5.6 0 1 1 8.3 4.9c-1.9 1.1-2.8 2-2.8 4" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="26.2" r="2.5" fill="#16181d"/></svg>help.domains</a>
+<a href="../guides/">Guides</a>
+<a href="../about.html">About</a>
+<span class="by">Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a></span>
+</div></header>
+<main id="main">
+<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>DNS_PROBE_FINISHED_NXDOMAIN on your own site</h1><p class="sub">It means your browser asked for the domain’s address and was told there isn’t one. First, find out if it’s everyone or only you.</p></div></div>
+<div class="wrap"><article class="prose"><section class="try checkup" data-problem="website">
+<h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
+<form novalidate><label class="lab" for="domain">Your domain</label>
+<div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required><button class="btn" type="submit">Check it</button></div>
+<p class="error" id="domain-error" role="alert" hidden></p></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p>Type your domain into the check on this page. It asks from outside your network, so it can tell the difference.</p>
+<h2>If the check finds a problem with the domain</h2><ul><li><strong>It’s not registered, or it expired.</strong> <a href="expired-domain.html">See if you can get it back</a>.</li><li><strong>It’s switched off.</strong> A status of clientHold does this. <a href="clienthold.html">How to fix clientHold</a>.</li><li><strong>It has no nameservers, or the wrong ones.</strong> Set the ones your web host gave you. <a href="nameserver-change.html">More about nameservers</a>.</li><li><strong>The A record is missing.</strong> Your host will give you an IP address to add. This often breaks only one of <code>example.com</code> and <code>www.example.com</code>, so try both.</li></ul>
+<h2>If the domain looks fine, it’s your device or network</h2><ol class="steps"><li>Open the site on your phone with Wi-Fi off. If it loads, your domain is OK.</li><li>Restart your router.</li><li>Clear the saved addresses. On Windows, open Command Prompt and run <code>ipconfig /flushdns</code>. In Chrome, open <code>chrome://net-internals/#dns</code> and choose <strong>Clear host cache</strong>.</li><li>Turn off your VPN for a moment and try again.</li><li>Still stuck? Set your device’s DNS to <code>8.8.8.8</code> or <code>1.1.1.1</code>.</li></ol>
+<h2>If you registered it today</h2><p>Give it a few hours. If you looked the name up before it existed, your network may remember “no such domain” for a while.</p>
+<div class="sources"><p>Last checked December 28, 2026. Menus change, so if yours looks different, look for the same words nearby. Sources: <a href="https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en">ICANN: domain status codes</a>, <a href="https://developers.google.com/speed/public-dns">Google Public DNS</a>.</p></div></article>
+<section class="section"><h2>Related guides</h2><ul class="signs"><li><a href="nameserver-change.html">I changed my nameservers and my site or email stopped</a></li><li><a href="site-not-secure.html">Why does my website say “Not secure”, and how do I fix it?</a></li><li><a href="www-not-working.html">My site works with www but not without it (or the other way around)</a></li><li><a href="website-hacked.html">My website was hacked or sends people somewhere else</a></li></ul></section></div>
+</main>
+<footer class="foot"><div class="wrap">
+<p><strong>help.domains</strong><br>Free help with domain names. No sign-up.</p>
+<nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
+<p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
+</div></footer>
+<script src="../assets/rules.js?v=bb69b803"></script>
+<script src="../assets/ask.js?v=e8914cb9"></script>
+<script src="../assets/app.js?v=109d13fb"></script>
+</body>
+</html>

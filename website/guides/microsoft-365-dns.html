@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 DNS records: MX, SPF, DKIM and DMARC | help.domains</title>
+<meta name="description" content="The MX, SPF, autodiscover, DKIM and DMARC records for Outlook and Microsoft 365 on your own domain.">
+<link rel="canonical" href="https://help.domains/guides/microsoft-365-dns.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=9ba175d6">
+<meta name="theme-color" content="#ffc915">
+<meta property="og:title" content="Microsoft 365 DNS records: MX, SPF, DKIM and DMARC | help.domains">
+<meta property="og:description" content="The MX, SPF, autodiscover, DKIM and DMARC records for Outlook and Microsoft 365 on your own domain.">
+<meta property="og:url" content="https://help.domains/guides/microsoft-365-dns.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="help.domains">
+<meta property="og:image" content="https://help.domains/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Microsoft 365 DNS records: MX, SPF, DKIM and DMARC","description":"The MX, SPF, autodiscover, DKIM and DMARC records for Outlook and Microsoft 365 on your own domain.","dateModified":"2026-12-28","mainEntityOfPage":"https://help.domains/guides/microsoft-365-dns.html","image":"https://help.domains/assets/share.png","author":{"@type":"Organization","name":"help.domains","url":"https://help.domains/"},"publisher":{"@type":"Organization","name":"Superhero Domains","url":"https://superherodomains.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://help.domains/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://help.domains/guides/"},{"@type":"ListItem","position":3,"name":"Microsoft 365 DNS records: MX, SPF, DKIM and DMARC","item":"https://help.domains/guides/microsoft-365-dns.html"}]}]}</script>
+<script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href$="/"]').forEach(function(a){if(a.protocol==='file:')a.href+='index.html'})})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc915"/><path d="M10.5 12.2a5.6 5.6 0 1 1 8.3 4.9c-1.9 1.1-2.8 2-2.8 4" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="26.2" r="2.5" fill="#16181d"/></svg>help.domains</a>
+<a href="../guides/">Guides</a>
+<a href="../about.html">About</a>
+<span class="by">Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a></span>
+</div></header>
+<main id="main">
+<div class="guide-head"><div class="wrap"><p class="crumb"><a href="./">All guides</a></p><h1>Microsoft 365 DNS records: MX, SPF, DKIM and DMARC</h1><p class="sub">Microsoft gives each domain its own mail server name, so copy that one from your admin center.</p></div></div>
+<div class="wrap"><article class="prose"><section class="try checkup" data-problem="connect">
+<h2>Check your domain</h2><p class="intro">We’ll look up its public settings and tell you what applies to you.</p>
+<form novalidate><label class="lab" for="domain">Your domain</label>
+<div class="ask"><input id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required></div>
+<p class="error" id="domain-error" role="alert" hidden></p><div class="extra" data-for="connect"><div class="field"><label class="lab" for="svc">Connect it to</label><select id="svc" name="svc"><option value="shopify">Shopify</option><option value="wix">Wix</option><option value="squarespace">Squarespace</option><option value="sites">Google Sites</option><option value="google">Google Workspace (Gmail)</option><option value="microsoft" selected>Microsoft 365 (Outlook)</option></select></div></div><button class="btn" type="submit">Check it</button></form><noscript><p class="note">The check needs JavaScript. The guides work without it.</p></noscript><div class="result" tabindex="-1" aria-live="polite" hidden></div></section>
+<p>Add these wherever your nameservers point, which may not be where you bought the domain. The check on this page tells you where.</p>
+<div class="scroll"><table><tr><th>Type</th><th>Name</th><th>Value</th></tr>
+<tr><td>MX</td><td><code>@</code></td><td><code>yourdomain-com.mail.protection.outlook.com</code><br>Copy the real one from your admin center</td></tr>
+<tr><td>TXT (SPF)</td><td><code>@</code></td><td><code>v=spf1 include:spf.protection.outlook.com -all</code></td></tr>
+<tr><td>CNAME</td><td><code>autodiscover</code></td><td><code>autodiscover.outlook.com</code></td></tr>
+<tr><td>CNAME (DKIM)</td><td><code>selector1._domainkey</code> and <code>selector2._domainkey</code></td><td>Copy both from the Defender portal</td></tr>
+<tr><td>TXT (DMARC)</td><td><code>_dmarc</code></td><td><code>v=DMARC1; p=none; rua=mailto:you@example.com</code></td></tr></table></div>
+<h2>Set it up</h2><ol class="steps"><li>In the Microsoft 365 admin center, open <strong>Settings, Domains</strong>, and choose your domain. It lists the exact records for you.</li><li>Delete MX records from your old provider.</li><li>Add the MX, SPF and autodiscover records. Autodiscover is what lets Outlook set itself up.</li><li>Go back to the admin center and let it check the records.</li><li>In the Microsoft Defender portal, find <strong>Email authentication settings</strong>, then <strong>DKIM</strong>. Add the two CNAME records it shows, then switch DKIM on.</li><li>Add DMARC last, after 48 hours.</li></ol>
+<h2>Common mistakes</h2><ul><li><strong>Two SPF records.</strong> Only one is allowed. If you have one, add <code>include:spf.protection.outlook.com</code> to it.</li><li><strong>Using Cloudflare?</strong> Set the autodiscover and DKIM records to “DNS only”, with the gray cloud.</li><li><strong>The name got doubled.</strong> Some DNS panels add your domain for you, so typing the full name creates <code>autodiscover.example.com.example.com</code>.</li></ul>
+<div class="sources"><p>Last checked December 28, 2026. Menus change, so if yours looks different, look for the same words nearby. Sources: <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/dns/create-dns-records-at-cloudflare">Microsoft: connect your DNS records</a>, <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure">Microsoft: set up SPF</a>, <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure">Microsoft: set up DKIM</a>.</p></div></article>
+<section class="section"><h2>Related guides</h2><ul class="signs"><li><a href="emails-going-to-spam.html">Why are my emails going to spam?</a></li><li><a href="google-workspace-dns.html">Google Workspace DNS records: MX, SPF, DKIM and DMARC</a></li><li><a href="fix-spf-record.html">SPF record checker and fixer</a></li><li><a href="dmarc-policy-not-enabled.html">DMARC policy not enabled: what it means and how to fix it</a></li></ul></section></div>
+</main>
+<footer class="foot"><div class="wrap">
+<p><strong>help.domains</strong><br>Free help with domain names. No sign-up.</p>
+<nav aria-label="Footer"><a href="../">Check a domain</a><a href="../guides/">Guides</a><a href="../about.html">About and privacy</a></nav>
+<p>Made and sponsored by <a href="https://superherodomains.com/" rel="sponsored">Superhero Domains</a>. The advice here is the same wherever your domain is registered.</p>
+</div></footer>
+<script src="../assets/rules.js?v=bb69b803"></script>
+<script src="../assets/ask.js?v=e8914cb9"></script>
+<script src="../assets/app.js?v=109d13fb"></script>
+</body>
+</html>
