@@ -88,6 +88,13 @@ is dnssec on | dnssec | -
 is this domain available? | available | -
 is this domain taken | available | -
 is my personal information public | privacy | -
+whois | - | whois
+whois lookup | - | whois
+look up the whois for this domain | - | whois
+show me the registration details | - | whois
+can i see the whois record | - | whois
+is my address showing in whois | privacy | -
+rdap lookup | - | whois
 do I have whois privacy | privacy | -
 how much is my domain worth | worth | -
 how much does it cost to renew | price | -

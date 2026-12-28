@@ -221,3 +221,14 @@ test('where do I log in', () => {
   assert.equal(ids(facts({ state: 'notfound' }, none), 'where')[0], 'not-registered');
   assert.equal(R.diagnose(facts({}, none), 'where', now).answers[0].rows.length, 2);
 });
+test('WHOIS lookup', () => {
+  const w = (reg, dns) => R.diagnose(facts(reg, dns), 'whois', now).answers[0], v = (a, n) => a.seen.filter(x => x.name === n).map(x => x.value);
+  let a = w({ registrarId: '146', org: 'Example Co', owner: { place: 'VA, US' }, contact: { url: 'https://x.test/c' }, status: ['client transfer prohibited', 'odd code'], abuseEmail: 'abuse@x.test', raw: { a: 1 } });
+  assert.match(v(a, 'Registrar')[0], /IANA ID 146/); assert.deepEqual(v(a, 'Owner'), ['Example Co']); assert.deepEqual(v(a, 'Owner’s location'), ['VA, US']);
+  assert.match(v(a, 'Status')[0], /^Locked so nobody/); assert.match(v(a, 'Status')[1], /odd code/); assert.equal(a.raw.length, 1); assert.deepEqual(v(a, 'Report abuse to'), ['abuse@x.test']);
+  assert.deepEqual(v(w(), 'Owner'), ['Private, or not published']);
+  assert.match(w({ registrar: 'eNom, LLC' }).steps.join(), /smaller companies/);
+  assert.equal(w({ state: 'unsupported' }).id, 'whois-none');
+  assert.equal(w({ state: 'notfound' }, none).id, 'not-registered');
+  assert.equal(w({}, none).id, 'whois');
+});

@@ -27,11 +27,12 @@ const ICONS = {
   hacked: '<path d="M12 3l8 3v5.500c0 4.500-3.200 8-8 9.500-4.800-1.500-8-5-8-9.500V6zM12 8v4.500M12 15.800v.2"/>',
   letter: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/>',
   where: '<rect x="3" y="4" width="18" height="6" rx="1.500"/><rect x="3" y="14" width="18" height="6" rx="1.500"/><path d="M7 7h.01M7 17h.01M12 7h5M12 17h5"/>',
+  whois: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M8 9h5M8 12h3"/>',
   login: '<circle cx="8" cy="15" r="4.500"/><path d="M11.200 11.800L20 3M16 7l3 3"/>',
   all: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8"/>'
 };
 const LABELS = { website: 'My website isn’t working', noemail: 'I’m not receiving email', spam: 'My emails go to spam', change: 'Did my change work yet?', connect: 'Connect it to Shopify, Google…', transfer: 'Can I move my domain yet?', expired: 'It expired, or is about to', where: 'Where do I log in?', all: 'Just check everything' };
-const MORE = { secure: 'My site says “Not secure”', www: 'www doesn’t work', hacked: 'My site looks hacked', letter: 'Is this renewal letter real?', login: 'I can’t get into my account', owner: 'Reach a domain’s owner' };
+const MORE = { secure: 'My site says “Not secure”', www: 'www doesn’t work', hacked: 'My site looks hacked', letter: 'Is this renewal letter real?', login: 'I can’t get into my account', owner: 'Reach a domain’s owner', whois: 'WHOIS lookup' };
 
 // Opened straight from a folder, "guides/" shows a file list instead of the page, so point at index.html there.
 const LOCAL = `<script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href$="/"]').forEach(function(a){if(a.protocol==='file:')a.href+='index.html'})})</script>`;
@@ -64,8 +65,9 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="${home}">${MARK}help.domains</a>
+<a href="${base}guides/whois-lookup.html">WHOIS</a>
 <a href="${base}guides/">Guides</a>
-<a href="${base}about.html">About</a>
+<a class="wide" href="${base}about.html">About</a>
 <span class="by">Made and sponsored by <a href="${OWNER}" rel="sponsored">Superhero Domains</a></span>
 </div></header>
 <main id="main">

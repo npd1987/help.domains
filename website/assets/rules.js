@@ -25,6 +25,7 @@
     hacked: 'My site looks hacked, or goes somewhere else',
     letter: 'Is this renewal letter real?',
     where: 'Where do I log in?',
+    whois: 'WHOIS lookup',
     login: 'I can’t get into my registrar account',
     owner: 'I want to reach a domain’s owner',
     all: 'Just check everything'
@@ -631,6 +632,44 @@
       links: [{ text: 'Open ICANN Lookup', href: 'https://lookup.icann.org/en/lookup' }], guide: 'recover-domain-old-employee' }];
   }
 
+  /* ---------- WHOIS: the public record, in plain English ---------- */
+
+  // Meanings follow ICANN's list of status codes.
+  var STATUS = {
+    ok: 'Active, with no locks', active: 'Active, with no locks', inactive: 'No nameservers set, so it can’t work yet',
+    clienttransferprohibited: 'Locked so nobody can move it away. Normal', servertransferprohibited: 'The registry blocks transfers right now',
+    clientdeleteprohibited: 'Locked so it can’t be deleted by accident. Normal', serverdeleteprohibited: 'The registry blocks deleting it',
+    clientupdateprohibited: 'Its settings are locked by the registrar', serverupdateprohibited: 'Its settings are locked by the registry',
+    clientrenewprohibited: 'The registrar won’t let it renew. Ask why', serverrenewprohibited: 'The registry won’t let it renew. Ask the registrar why',
+    clienthold: 'Switched off by the registrar', serverhold: 'Switched off by the registry',
+    addperiod: 'Newly registered', autorenewperiod: 'Just passed its renewal date. The owner may not have paid yet', renewperiod: 'Recently renewed', transferperiod: 'Recently moved to a new registrar',
+    redemptionperiod: 'Expired, but the owner can still get it back', pendingrestore: 'Being brought back after expiring', pendingdelete: 'About to be deleted',
+    pendingtransfer: 'Being moved to another registrar', pendingupdate: 'A change is in progress', pendingcreate: 'Being registered', pendingrenew: 'A renewal is in progress',
+    associated: 'In use', locked: 'Locked', transferprohibited: 'Locked so nobody can move it away. Normal', deleteprohibited: 'Locked so it can’t be deleted', updateprohibited: 'Its settings are locked'
+  };
+  function whois(f, now) {
+    var r = f.reg, d = f.domain, S = [], e = expiry(f, now), c = r.contact || {}, o = r.owner || {}, look = { text: 'Open ICANN Lookup', href: 'https://lookup.icann.org/en/lookup' };
+    function row(n, v) { if (v) S.push({ name: n, value: v }); }
+    if (r.state !== 'ok') return [{ id: 'whois-none', level: 'info', title: 'We couldn’t read the registration record for ' + d + '.', body: [r.state === 'unsupported' ? 'The .' + f.tld + ' registry doesn’t publish it in a way we can read.' : 'The registry didn’t answer.'],
+      steps: [r.state === 'unsupported' ? 'Search for “.' + f.tld + ' WHOIS”. The registry for that ending usually has its own lookup page.' : 'Wait a minute, then try again.', 'You can also try ICANN Lookup.'], links: [look], guide: 'whois-lookup' }];
+    row('Registrar', r.registrar ? r.registrar + (r.registrarId ? ' (IANA ID ' + r.registrarId + ')' : '') : 'Not published');
+    row('Sold by', r.reseller);
+    if (r.created) row('Registered on', fmt(r.created) + (days(r.created, now) > 365 ? ' (' + plural(Math.floor(days(r.created, now) / 365.25), 'year') + ' ago)' : ''));
+    if (r.expires) row('Expires on', fmt(r.expires) + (e.state === 'autorenew' ? ' (the registry adds a year before anyone pays)' : ''));
+    if (r.registrarExpires && r.expires && Math.abs(days(r.registrarExpires, r.expires)) > 30) row('Expires at registrar', fmt(r.registrarExpires));
+    if (r.changed) row('Last changed', fmt(r.changed));
+    row('Owner', [o.name, r.org].filter(function (x, i, l) { return x && l.indexOf(x) === i; }).join(', ') || 'Private, or not published');
+    row('Owner’s location', o.place);
+    row('Contact the owner', c.url ? 'Through a contact form, linked below' : c.email);
+    row('Nameservers', (r.ns && r.ns.length ? r.ns : f.dns.ns || []).join(', ') || 'None');
+    if (r.dnssec !== undefined) row('DNSSEC', r.dnssec ? 'On' : 'Off (fine for most sites)');
+    (r.status || []).forEach(function (s) { row('Status', (STATUS[normStatus([s])[0]] || 'No plain-English meaning on file') + ' (' + s + ')'); });
+    row('Report abuse to', [r.abuseEmail, r.abusePhone].filter(Boolean).join(', '));
+    return [{ id: 'whois', level: 'info', title: 'Here’s the public record for ' + d + '.', body: [], seen: S, raw: [r.raw, r.rawRegistrar].filter(Boolean),
+      steps: clean(['Want to reach the owner? Pick “Reach a domain’s owner” for the best way in.', 'Is this your domain, and you see your own name or address? Turn on privacy' + at(f) + '. It’s usually free.', resellerNote(f)]),
+      links: [look].concat(c.url ? [{ text: 'Contact the owner', href: c.url }] : []), guide: 'whois-lookup' }];
+  }
+
   /* ---------- where do I log in? ---------- */
 
   // Every link here was opened in a real browser on 2026-12-28. Don't add one without opening it.
@@ -859,13 +898,13 @@
   }
 
   // These look at the registration itself, so a broken website or DNS doesn't change the answer.
-  var RECORD_ONLY = /^(letter|login|owner|where)$/;
+  var RECORD_ONLY = /^(letter|login|owner|where|whois)$/;
 
   function work(f, problem, now, o) {
     f.now = now;
     var block = blockers(f, now), notes = renewalNotes(f, now), main = [], gone = block.some(function (b) { return b.id === 'not-registered'; });
     if (RECORD_ONLY.test(problem) && !gone && (f.dns.state !== 'error' || f.reg.state === 'ok')) {
-      main = problem === 'letter' ? letter(f, now, o) : problem === 'login' ? login(f) : problem === 'where' ? where(f) : owner(f, now);
+      main = problem === 'letter' ? letter(f, now, o) : problem === 'login' ? login(f) : problem === 'where' ? where(f) : problem === 'whois' ? whois(f, now) : owner(f, now);
       return { answers: main.concat(problem === 'owner' ? [] : block, problem === 'owner' ? [] : notes), checks: checks(f, now) };
     }
     if (problem === 'change' && !gone && f.reg.state !== 'notfound') return { answers: change(f, now, o).concat(block), checks: checks(f, now) };

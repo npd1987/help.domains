@@ -192,24 +192,32 @@
       if ((e.roles || []).indexOf('reseller') > -1) ((e.vcardArray || [])[1] || []).forEach(function (v) { var x = String(v[3] || '').trim(); if (/^(fn|org)$/.test(v[0]) && x && !out.reseller && !/redact|^n\/a$|^none$|not applicable/i.test(x)) out.reseller = x.slice(0, 80); });
       if ((e.roles || []).indexOf('registrar') < 0) return;
       ((e.vcardArray || [])[1] || []).forEach(function (v) { if (v[0] === 'fn' && v[3]) out.registrar = String(v[3]).trim(); });
+      (e.publicIds || []).forEach(function (x) { if (/iana/i.test(x.type || '') && /^\d+$/.test(x.identifier)) out.registrarId = x.identifier; });
+      (e.entities || []).forEach(function (x) {
+        if ((x.roles || []).indexOf('abuse') < 0) return;
+        ((x.vcardArray || [])[1] || []).forEach(function (v) { var t = String(v[3] || '').replace(/^(tel|mailto):/i, '').trim(); if (v[0] === 'email' && t) out.abuseEmail = t.toLowerCase(); if (v[0] === 'tel' && t && !out.abusePhone) out.abusePhone = t; });
+      });
     });
+    out.raw = j;
     if (j.secureDNS) out.dnssec = !!j.secureDNS.delegationSigned;
     return out;
   }
-  // Only what helps someone reach the owner. A person's name is never read or shown.
+  // What's public about the owner. The name and place are only shown in the WHOIS lookup.
   function readOwner(e, out) {
-    var c = out.contact = out.contact || {}, hide = /redact|withheld|privacy|private|proxy|protect|not disclosed|data removed|whoisguard|^c\/o|^n\/a$|^none$/i;
+    var c = out.contact = out.contact || {}, o = out.owner = out.owner || {}, hide = /redact|withheld|privacy|private|proxy|protect|not disclosed|data removed|whoisguard|^c\/o|^n\/a$|^none$/i;
     ((e.vcardArray || [])[1] || []).forEach(function (v) {
       var x = String(v[3] || '').trim();
       if (v[0] === 'contact-uri' && /^https:\/\/[^\s"<>]+$/i.test(x)) c.url = x;
       else if (/^(email|contact-uri)$/.test(v[0]) && /^(mailto:)?[^\s@"<>?&:]+@[^\s@"<>?&]+\.[a-z0-9-]{2,}$/i.test(x)) c.email = x.replace(/^mailto:/i, '');
       else if (v[0] === 'org' && x && !hide.test(x)) out.org = x.slice(0, 120);
+      else if (v[0] === 'fn' && x && !hide.test(x)) o.name = x.slice(0, 120);
+      else if (v[0] === 'adr') o.place = [].concat(Array.isArray(v[3]) ? [v[3][4], v[3][6] || (v[1] || {}).cc] : [(v[1] || {}).cc]).filter(function (y) { return typeof y === 'string' && y && !hide.test(y); }).join(', ');
     });
   }
   /* The registrar keeps a fuller record than the registry: how to reach the owner, and its own expiry date. */
   function addRegistrar(reg, d) {
     if (reg.state !== 'ok' || !reg.more) return Promise.resolve(reg);
-    function take(more) { ['contact', 'org', 'reseller', 'registrarExpires'].forEach(function (k) { if (more[k]) reg[k] = more[k]; }); return reg; }
+    function take(more) { reg.rawRegistrar = more.raw; ['contact', 'owner', 'org', 'reseller', 'registrarExpires', 'abuseEmail', 'abusePhone'].forEach(function (k) { if (more[k]) reg[k] = more[k]; }); return reg; }
     function ask() { return get(reg.more, { headers: { accept: 'application/rdap+json' } }, 9000).then(function (r) { if (!r.ok) throw new Error('rdap ' + r.status); return r.json(); }).then(readRdap).then(take); }
     return ask().catch(function () {
       if (!ONLINE) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(ask);
@@ -295,8 +303,9 @@
     if (a.seen) {
       var dl = el('dl', 'seen'); a.seen.forEach(function (x) { var row = el('div'), dt = el('dt'); if (x.state !== undefined) dt.appendChild(icon(x.state === true ? 'good' : x.state === false ? 'warn' : 'info')); dt.appendChild(el('span', null, x.name)); row.appendChild(dt); row.appendChild(el('dd', null, x.value)); dl.appendChild(row); }); b.appendChild(dl);
     }
+    if (a.raw && a.raw.length) b.appendChild(rawRecord(a.raw));
     if (a.steps.length) {
-      b.appendChild(el('h4', null, /^ask-/.test(a.id) ? 'Good to know' : a.level === 'good' && !/^(transfer|connect)-/.test(a.id) ? 'If something still seems wrong' : 'What to do'));
+      b.appendChild(el('h4', null, /^(ask-|whois$)/.test(a.id) ? 'Good to know' : a.level === 'good' && !/^(transfer|connect)-/.test(a.id) ? 'If something still seems wrong' : 'What to do'));
       var ol = el('ol', 'steps'); a.steps.forEach(function (t) { ol.appendChild(el('li', null, t)); }); b.appendChild(ol);
     }
     if (a.selector) b.appendChild(selectorForm(d));
@@ -317,6 +326,12 @@
       ul.appendChild(li);
     });
     return ul;
+  }
+  function rawRecord(list) {
+    var d = el('details', 'details raw'), t = list.map(function (j) { return JSON.stringify(j, null, 2); });
+    d.appendChild(el('summary', null, 'See the raw record'));
+    t.forEach(function (x, i) { d.appendChild(el('h3', null, i ? 'From the registrar' : 'From the registry')); var p = el('pre'); p.tabIndex = 0; p.appendChild(el('code', null, x)); d.appendChild(p); d.appendChild(copyBtn('Copy', x)); });
+    return d;
   }
   function recordList(list) {
     var ul = el('ul', 'recs');
@@ -400,7 +415,7 @@
       try { history.replaceState(null, '', hash(p, prob, o, q ? ask.text : '')); } catch (e) { /* not needed */ }
       var reg = lookReg(d, p.tld).then(function (r) {
         var late = (r.status || []).some(function (x) { return /auto\s*renew/i.test(x); });
-        return /^(owner|expired|letter|where|login)$/.test(prob) || late || ask.asks.indexOf('expiry') > -1 || ask.asks.indexOf('registrar') > -1 ? addRegistrar(r, d) : r;
+        return /^(owner|expired|letter|where|login|whois)$/.test(prob) || late || ask.asks.indexOf('expiry') > -1 || ask.asks.indexOf('registrar') > -1 ? addRegistrar(r, d) : r;
       });
       var jobs = [step('Registration record', reg), step('DNS and email settings', lookDns(d, prob === 'spam' || ask.asks.indexOf('dkim') > -1, prob === 'connect' ? o.svc : '', ask, prob === 'where'))];
       var plain = !picked && !ask.problem && ask.asks.length; // a direct question doesn't need the website loaded, unless it's about that

@@ -548,4 +548,19 @@ ${rec('v=DMARC1; p=quarantine; rua=mailto:you@example.com')}
 <ul><li><strong>Google asks you to verify again:</strong> the TXT record hasn’t spread yet, or it was added at the wrong company.</li><li><strong>Visitors are asked to sign in:</strong> the published site isn’t set to Public.</li><li><strong>There’s a certificate error:</strong> Google suggests deleting the custom address in Google Sites and adding it again.</li><li><strong>Your DNS is at Cloudflare:</strong> set the CNAME to “DNS only” (the gray cloud).</li><li><strong>There’s already a www record:</strong> remove the old one. A name can only have one CNAME.</li><li><strong>It’s a work or school account:</strong> your administrator may have to set it up.</li></ul>
 <p>You can connect up to five custom domains to one site.</p>`,
   sources: [['Google: use a custom domain for your site', 'https://support.google.com/sites/answer/9068867?hl=en'], ['Porkbun: connect your domain to Google Sites', 'https://kb.porkbun.com/article/113-how-to-connect-your-domain-to-google-sites'], ['Steegle: assign a custom domain', 'https://www.steegle.com/google-sites/how-to/assign-custom-url-domain-personal']] },
+
+{ checked: '2026-12-28', slug: 'whois-lookup', tool: true, problem: 'whois', group: 'Owners and accounts',
+  title: 'WHOIS lookup: see who a domain is registered with', desc: 'Free WHOIS lookup in plain English. See a domain’s registrar, expiry date, status, nameservers and public contact details, plus the raw record.',
+  sub: 'Type any domain to see its public registration record. We explain the codes, and you can open the raw record too.',
+  body: `<h2>What the record tells you</h2><ul>
+<li><strong>Registrar:</strong> the company the domain is registered with. It may have been sold through a smaller company.</li>
+<li><strong>Dates:</strong> when it was registered, last changed and runs out.</li>
+<li><strong>Status:</strong> locks, holds and other codes. The ones that end in “prohibited” are usually normal locks.</li>
+<li><strong>Nameservers:</strong> who runs its DNS. ${g('who-hosts-my-domain', 'See who runs its website and email')}.</li>
+<li><strong>Owner:</strong> usually hidden. Often you’ll see only a state or country, and sometimes a company name.</li></ul>
+<h2>Why can’t I see the owner’s name?</h2><p>Most registrars now hide personal details by default, because of privacy laws and spam. That’s normal, and it doesn’t mean something is wrong. You can still reach many owners through a contact form or a forwarding address. ${g('contact-domain-owner', 'How to contact a domain’s owner')}.</p>
+<h2>Is your own information showing?</h2>${steps('Look up your domain above. Open the raw record to see everything that’s public.', 'If you see your name, address or phone number, sign in at your registrar and turn on privacy. It’s often free.', 'Keep your real details up to date inside your account. The registrar needs them to reach you, even when they’re hidden.')}
+<h2>Is this really WHOIS?</h2><p>It’s the newer version. WHOIS was the old system for looking up domains. On January 28, 2025, it was officially replaced by RDAP for endings like .com, .net and .org. People still say WHOIS, and it answers the same questions. Some country endings run their own lookup, so we can’t read all of them.</p>
+<h2>What if the domain isn’t registered?</h2><p>Then there’s no record, and it may be available. The final word comes when you try to register it.</p>`,
+  sources: [['ICANN: launching RDAP, sunsetting WHOIS', 'https://www.icann.org/en/announcements/details/icann-update-launching-rdap-sunsetting-whois-27-01-2025-en'], ICANN_CODES] },
 ];

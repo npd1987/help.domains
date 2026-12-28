@@ -138,3 +138,5 @@ code { font: 500 .92em/1.5 'Overpass Mono', ui-monospace, Consolas, monospace; o
 .unsure { border: 2px solid var(--ink); border-radius: 12px; padding: 1.1rem 1.2rem 1.3rem; margin: 1rem 0; } .unsure h2 { margin: 0; } .unsure .btns { margin-top: .9rem; }
 .rec-head strong { white-space: nowrap; }
 .prose blockquote { margin: 1rem 0; padding: .9rem 1.1rem; background: var(--wash); border-left: 5px solid var(--sign); border-radius: 0 10px 10px 0; }
+.raw pre { max-height: 22rem; overflow: auto; background: var(--wash); border-radius: 8px; padding: .8rem 1rem; margin: .6rem 0; } .raw pre code { white-space: pre; overflow-wrap: normal; font-size: .85rem; }
+@media (max-width: 480px) { .top .wrap { column-gap: 1.1rem; } .top .wide { display: none; } .seen div { grid-template-columns: 1fr; gap: .1rem; } }
