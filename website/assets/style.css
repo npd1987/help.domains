@@ -140,3 +140,4 @@ code { font: 500 .92em/1.5 'Overpass Mono', ui-monospace, Consolas, monospace; o
 .prose blockquote { margin: 1rem 0; padding: .9rem 1.1rem; background: var(--wash); border-left: 5px solid var(--sign); border-radius: 0 10px 10px 0; }
 .raw pre { max-height: 22rem; overflow: auto; background: var(--wash); border-radius: 8px; padding: .8rem 1rem; margin: .6rem 0; } .raw pre code { white-space: pre; overflow-wrap: normal; font-size: .85rem; }
 @media (max-width: 480px) { .top .wrap { column-gap: 1.1rem; } .top .wide { display: none; } .seen div { grid-template-columns: 1fr; gap: .1rem; } }
+.signs li, .signs a { min-width: 0; overflow-wrap: anywhere; }
